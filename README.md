@@ -1411,6 +1411,22 @@ This project is inspired by:
 
 Contributions are welcome! Please read our [Contributing Guide](https://github.com/vstorm-co/full-stack-ai-agent-template/blob/main/CONTRIBUTING.md) for details.
 
+### Invoke the full-stack coding agent
+
+The **Invoke full-stack agent** Actions workflow can create an issue and assign
+Copilot in an accessible `nalick-cloud` repository. Run it manually with the
+target repository, task title and task description. It uses the target's
+`full-stack-developer` profile when installed; otherwise it supplies generic
+full-stack instructions. The target's own instructions still apply.
+
+Configure the repository secret `COPILOT_AGENT_TOKEN` with a user PAT that can
+access the target: metadata read and actions, contents, issues and pull requests
+read/write (or a classic PAT with `repo`). GitHub App installation tokens and
+the default Actions token cannot perform the assignment. Copilot cloud agent
+must be enabled for the target. This creates a real issue and starts a potentially
+billable agent session; review the target and task before running. If the run
+reports an uncertain outcome, inspect the target before retrying.
+
 <a href="https://github.com/vstorm-co/full-stack-ai-agent-template/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=vstorm-co/full-stack-ai-agent-template" alt="Contributors" />
 </a>

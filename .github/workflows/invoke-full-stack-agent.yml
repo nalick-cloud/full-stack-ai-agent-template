@@ -1,0 +1,36 @@
+name: Invoke full-stack agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_repository:
+        description: Target repository (nalick-cloud/repository)
+        required: true
+        type: string
+      issue_title:
+        description: Task title
+        required: true
+        type: string
+      issue_body:
+        description: Task description and acceptance criteria
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  invoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Create issue and assign Copilot
+        env:
+          TARGET_REPOSITORY: ${{ inputs.target_repository }}
+          ISSUE_TITLE: ${{ inputs.issue_title }}
+          ISSUE_BODY: ${{ inputs.issue_body }}
+          COPILOT_AGENT_TOKEN: ${{ secrets.COPILOT_AGENT_TOKEN }}
+        run: node .github/scripts/invoke-full-stack-agent.mjs
