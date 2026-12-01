@@ -86,6 +86,19 @@ def generated_project_full(tmp_path: Path) -> Path:
 class TestGeneratedTemplateRuff:
     """Test that generated code passes ruff linting."""
 
+    def test_minimal_project_includes_full_stack_agent(
+        self, generated_project_minimal: Path
+    ) -> None:
+        """The reusable agent profile remains when GitHub Actions are disabled."""
+        agent_profile = (
+            generated_project_minimal
+            / ".github"
+            / "agents"
+            / "full-stack-developer.agent.md"
+        )
+        assert agent_profile.is_file()
+        assert "name: Full-stack Developer" in agent_profile.read_text(encoding="utf-8")
+
     @pytest.mark.slow
     def test_minimal_project_passes_ruff(self, generated_project_minimal: Path) -> None:
         """Test minimal project passes ruff check."""

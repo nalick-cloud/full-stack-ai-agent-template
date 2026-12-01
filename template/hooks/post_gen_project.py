@@ -646,8 +646,8 @@ print("File cleanup complete.")
 if not use_github_actions:
     github_dir = os.path.join(os.getcwd(), ".github")
     if os.path.exists(github_dir):
-        shutil.rmtree(github_dir)
-        print("Removed .github/ directory (GitHub Actions not enabled)")
+        remove_dir(os.path.join(github_dir, "workflows"))
+        remove_empty_dirs(github_dir)
 
 if not use_gitlab_ci:
     gitlab_ci_file = os.path.join(os.getcwd(), ".gitlab-ci.yml")
