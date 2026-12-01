@@ -97,7 +97,7 @@ class TestGeneratedTemplateRuff:
             / "full-stack-developer.agent.md"
         )
         assert agent_profile.is_file()
-        assert "name: Full-stack Developer" in agent_profile.read_text(encoding="utf-8")
+        assert "name: Vector" in agent_profile.read_text(encoding="utf-8")
 
     @pytest.mark.slow
     def test_minimal_project_passes_ruff(self, generated_project_minimal: Path) -> None:

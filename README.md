@@ -1413,10 +1413,14 @@ Contributions are welcome! Please read our [Contributing Guide](https://github.c
 
 ### Invoke the full-stack coding agent
 
+**Vector** is the Vstorm-template-inspired Copilot custom agent in this
+repository and generated projects. **Google_AI_Full-stack** is the separate
+Gemini orchestration scaffold; it is not installed or enabled here.
+
 The **Invoke full-stack agent** Actions workflow can create an issue and assign
 Copilot in an accessible `nalick-cloud` repository. Run it manually with the
 target repository, task title and task description. It uses the target's
-`full-stack-developer` profile when installed; otherwise it supplies generic
+`full-stack-developer` profile (displayed as Vector) when installed; otherwise it supplies generic
 full-stack instructions. The target's own instructions still apply.
 
 Configure the repository secret `COPILOT_AGENT_TOKEN` with a user PAT that can

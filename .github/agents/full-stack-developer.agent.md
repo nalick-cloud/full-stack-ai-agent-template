@@ -1,5 +1,5 @@
 ---
-name: Full-stack Developer
+name: Vector
 description: Implements cohesive features across application backends, frontends, APIs, data layers, and tests. Use for end-to-end full-stack development in repositories with an application stack.
 ---
 
