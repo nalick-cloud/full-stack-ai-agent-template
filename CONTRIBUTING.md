@@ -27,13 +27,13 @@ git commit --amend -s
 ## How to Contribute
 
 1. **Fork** the repository
-2. **Create a branch** for your feature or fix
+2. **Set up your fork** using [Development Setup](#development-setup), then create a branch for your feature or fix
 3. **Make your changes** following the project conventions
-4. **Run tests** to ensure nothing is broken:
+4. **Run the checks** from the repository root.
    ```bash
    uv run pytest
-   uv run ruff check . --fix
-   uv run ruff format .
+   uv run ruff check .
+   uv run ruff format --check .
    uv run ty check
    ```
 5. **Commit** with sign-off (`git commit -s`)
@@ -41,11 +41,15 @@ git commit --amend -s
 
 ## Development Setup
 
+Use Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). Replace `YOUR-USERNAME` with the owner of your fork.
+
 ```bash
-git clone https://github.com/vstorm-co/full-stack-ai-agent-template.git
+git clone https://github.com/YOUR-USERNAME/full-stack-ai-agent-template.git
 cd full-stack-ai-agent-template
-uv sync
+uv sync --locked --extra dev
 ```
+
+The `dev` extra installs dependencies used by tests that exercise generated projects. Run the same sync command in an existing checkout to refresh the environment.
 
 ## Reporting Issues
 
