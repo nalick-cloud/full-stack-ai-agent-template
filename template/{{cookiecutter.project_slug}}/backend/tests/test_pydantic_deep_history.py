@@ -40,7 +40,12 @@ def _prompts(messages: list[ModelMessage]) -> list[str]:
         and isinstance(part.content, str)
         # The harness adds its memory trust marker as a user-role message
         # for providers that cannot insert a system message mid-history.
-        and not part.content.startswith("<system>The accompanying <memory>")
+        and not part.content.startswith(
+            (
+                "<system>The accompanying <memory>",
+                '<system>The accompanying <pyai:data kind="memory.snapshot">',
+            )
+        )
     ]
 
 
